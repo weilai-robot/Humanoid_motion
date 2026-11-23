@@ -1,0 +1,19 @@
+# Navigation sim config — real2sim 变体 (run_mujoco_nav_real.sh / P2 接链)
+# 与 sim_x1_nav.yaml 的区别:
+#   1. 加载 real_lab_env.xml (真机实验室 PCD→体素box, world xy ≡ pgm map xy, 地面 z=0)
+#   2. 出生点覆盖 init_pos = bag 常态站位 (0.14, 0.51), init_yaw=0 (rad)
+#      —— sim_module 在 keyframe 0 基础上覆盖 free joint 平面位姿; 删掉这两行即回 (0,0)
+model_file: cfg/sim_module/model/mjcf/xyber_x1_nav_real.xml
+init_pos: [0.14, 0.51]
+init_yaw: 0.0
+render_frequecy: 50      # 数据发布频率
+
+sub_reset_sim_topic: /reset_sim
+sub_joint_cmd_topic: /joint_cmd
+pub_imu_data_topic: /imu/data
+pub_joint_state_topic: /joint_states
+
+# Navigation sim: lidar IMU + base pose (for LiDAR bridge + FastLIO2)
+pub_lidar_imu_topic: /livox/imu
+pub_base_pose_topic: /mujoco/base_pose
+pub_ground_truth_topic: /mujoco/ground_truth

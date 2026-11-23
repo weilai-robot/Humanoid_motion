@@ -44,6 +44,19 @@ bool SimModule::Initialize(aimrt::CoreRef core) {
       aimrt::channel::RegisterPublishType<std_msgs::msg::Float64MultiArray>(ground_truth_pub_);
     }
 
+    // spawn override (optional; real2sim 出生点 = bag 常态站位, 缺省不改 keyframe)
+    if (cfg_node["init_pos"]) {
+      auto v = cfg_node["init_pos"].as<std::vector<double>>();
+      if (v.size() >= 2) {
+        init_x_ = v[0];
+        init_y_ = v[1];
+        has_init_pos_ = true;
+      }
+    }
+    if (cfg_node["init_yaw"]) {
+      init_yaw_ = cfg_node["init_yaw"].as<double>();
+    }
+
     render_executor_ = core_.GetExecutorManager().GetExecutor("sim_render_thread");
 
     AIMRT_INFO("Init succeeded.");
@@ -73,6 +86,21 @@ bool SimModule::Start() {
       d_ = mj_makeData(m_);
       if (m_->nkey > 0) {
         mj_resetDataKeyframe(m_, d_, 0);
+        // init_pos/init_yaw: 覆盖 keyframe 0 的 free joint 平面位姿 (z/姿态其余项不动)
+        if (has_init_pos_) {
+          for (int j = 0; j < m_->njnt; ++j) {
+            if (m_->jnt_type[j] != mjJNT_FREE) continue;
+            const int a = m_->jnt_qposadr[j];
+            d_->qpos[a + 0] = init_x_;
+            d_->qpos[a + 1] = init_y_;
+            d_->qpos[a + 3] = std::cos(init_yaw_ / 2);
+            d_->qpos[a + 4] = 0.0;
+            d_->qpos[a + 5] = 0.0;
+            d_->qpos[a + 6] = std::sin(init_yaw_ / 2);
+            AIMRT_INFO("spawn override: pos=({:.3f},{:.3f}) yaw={:.3f}", init_x_, init_y_, init_yaw_);
+            break;
+          }
+        }
       }
     }
     is_render_thread_running_ = true;

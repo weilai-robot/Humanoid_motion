@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- xyber_x1_nav_real.xml: real2sim 顶层场景变体 (P2, 2026-11-23)
+     与 xyber_x1_nav.xml 唯一区别: environment 换 real_lab_env.xml
+     (真机实验室 PCD→体素box 提取, world xy ≡ pgm map xy, 地面 z=0)。
+     出生点不在此处: sim_module 读 cfg 的 init_pos/init_yaw 覆盖 keyframe 0
+     (real2sim 用 sim_x1_nav_real.yaml, 出生 = bag 常态站位)。 -->
+<mujoco model="zhiyuan nav scene real2sim">
+
+    <include file="robot/xyber_x1/xyber_x1_serial.xml" />
+    <include file="environment/real_lab_env.xml" />
+
+</mujoco>

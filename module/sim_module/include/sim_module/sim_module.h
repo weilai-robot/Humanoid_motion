@@ -90,6 +90,12 @@ class SimModule : public aimrt::ModuleBase {
   mjvOption opt_;
   mjvPerturb pert_;
 
+  // spawn override (optional cfg: init_pos [x,y] m / init_yaw rad; 缺省 = keyframe 0 原样)
+  bool has_init_pos_ = false;
+  double init_x_ = 0.0;
+  double init_y_ = 0.0;
+  double init_yaw_ = 0.0;
+
   // lidar IMU sensor address cache
   int lidar_imu_quat_adr_ = -1;
   int lidar_imu_gyro_adr_ = -1;
