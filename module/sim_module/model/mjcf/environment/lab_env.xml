@@ -332,5 +332,23 @@
           rgba="0.75 0.65 0.15 1"
           conaffinity="7" condim="3"/>
 
+    <!-- ================================================================
+         实验临时障碍: 玻璃缺口杂物墙 (2026-10-23 堵路观察实验, 跑完删除还原)
+         封死玻璃隔断唯一通行缺口 y∈[-1.85,+1.05] (框 y=-1.85 到玻璃1 y=+1.0)
+         5 个纸箱: x∈[4.40,5.00] (center 4.7), 高 1.1m — 与玻璃/边框轻微
+         交叠无妨 (同为 worldbody 静态子体, 相互不计算碰撞)。
+         动机: 目标 (6.0,0.3) 在东区, 机器人穿门A 后必经此缺口 → 观察堵路行为
+    ================================================================ -->
+    <geom name="exp_wall1" type="box" size="0.30 0.31 0.55"
+          pos="4.7 -1.54 0.55" material="carton" conaffinity="7"/>
+    <geom name="exp_wall2" type="box" size="0.30 0.31 0.55"
+          pos="4.7 -0.96 0.55" material="carton" conaffinity="7"/>
+    <geom name="exp_wall3" type="box" size="0.30 0.31 0.55"
+          pos="4.7 -0.38 0.55" material="carton" conaffinity="7"/>
+    <geom name="exp_wall4" type="box" size="0.30 0.31 0.55"
+          pos="4.7 0.20 0.55" material="carton" conaffinity="7"/>
+    <geom name="exp_wall5" type="box" size="0.30 0.31 0.55"
+          pos="4.7 0.78 0.55" material="carton" conaffinity="7"/>
+
   </worldbody>
 </mujoco>
