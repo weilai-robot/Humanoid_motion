@@ -33,7 +33,7 @@ robot_states:
   stand:
     trigger_topic: /stand_mode
     pre_states: [zero, stand_&_plan, keep_&_plan, walk_leg_&_plan, walk_leg, walk_leg_arm, walk_amp]
-    controllers: [pd_zero, pd_stand]
+    controllers: [pd_zero_stand, pd_stand_real]
 
   # 行走模式1
   walk_leg:
@@ -312,6 +312,48 @@ controllers:
                  300.0, 300.0, 300.0,
                  250.0, 250.0, 250.0, 250.0, 200.0,
                  250.0, 250.0, 250.0, 250.0, 200.0]
+    damping:    [1.5,   1.5,   1.5,
+                 1.5,   1.5,   1.5,
+                 5.0,   5.0,   5.0,   5.0,   5.0,
+                 5.0,   5.0,   5.0,   5.0,   5.0]
+
+  # stand 真机增益克隆（2026-12-04 仿真测试用，勿同步真机）
+  pd_zero_stand:
+    joint_list: [lumbar_yaw_joint, lumbar_roll_joint, lumbar_pitch_joint,
+                left_shoulder_pitch_joint, left_shoulder_roll_joint, left_shoulder_yaw_joint, left_elbow_pitch_joint, left_elbow_yaw_joint, left_wrist_pitch_joint, left_wrist_roll_joint,
+                right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint, right_elbow_pitch_joint, right_elbow_yaw_joint, right_wrist_pitch_joint, right_wrist_roll_joint,
+                left_hip_pitch_joint, left_hip_roll_joint, left_hip_yaw_joint, left_knee_pitch_joint, left_ankle_pitch_joint, left_ankle_roll_joint,
+                right_hip_pitch_joint, right_hip_roll_joint, right_hip_yaw_joint, right_knee_pitch_joint, right_ankle_pitch_joint, right_ankle_roll_joint]
+    init_state: [0.0,   0.0,   0.0,
+                 0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                 0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                 0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                 0.0,   0.0,   0.0,   0.0,   0.0,   0.0]
+    stiffness:  [500.0, 500.0, 500.0,
+                 80.0,  80.0,  80.0,  80.0,  80.0,  80.0,  80.0,
+                 80.0,  80.0,  80.0,  80.0,  80.0,  80.0,  80.0,
+                 300.0, 300.0, 300.0, 300.0, 300.0, 300.0,
+                 300.0, 300.0, 300.0, 300.0, 300.0, 300.0]
+    damping:    [5.0,   5.0,   5.0,
+                 1.5,   1.5,   1.5,   1.5,   1.5,   1.5,   1.5,
+                 1.5,   1.5,   1.5,   1.5,   1.5,   1.5,   1.5,
+                 5.0,   5.0,   5.0,   5.0,   5.0,   5.0,
+                 5.0,   5.0,   5.0,   5.0,   5.0,   5.0]
+
+  # stand（真机增益）
+  pd_stand_real:
+    joint_list: [left_shoulder_pitch_joint, left_shoulder_roll_joint, left_elbow_pitch_joint,
+                right_shoulder_pitch_joint, right_shoulder_roll_joint, right_elbow_pitch_joint,
+                left_hip_pitch_joint, left_hip_roll_joint, left_hip_yaw_joint, left_knee_pitch_joint, left_ankle_pitch_joint,
+                right_hip_pitch_joint, right_hip_roll_joint, right_hip_yaw_joint, right_knee_pitch_joint, right_ankle_pitch_joint]
+    init_state: [0.15,  -0.1,  0.3,
+                 0.15,  -0.1,  0.3,
+                 0.4,   0.05,  -0.31, 0.49,  -0.21,
+                 -0.4, -0.05,  0.31,  0.49,  -0.21]
+    stiffness:  [80.0,  80.0,  80.0,
+                 80.0,  80.0,  80.0,
+                 300.0, 300.0, 300.0, 300.0, 300.0,
+                 300.0, 300.0, 300.0, 300.0, 300.0]
     damping:    [1.5,   1.5,   1.5,
                  1.5,   1.5,   1.5,
                  5.0,   5.0,   5.0,   5.0,   5.0,
